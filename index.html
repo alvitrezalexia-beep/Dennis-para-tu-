@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Dennis - Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul: #a2d2ff;
+            --rosa: #ffafcc;
+            --amarillo: #fdfd96;
+            --celeste: #caf0f8;
+        }
+
+        body {
+            background-color: #fff5f8;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0; padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .titulo-lettering {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #74c0fc, #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        /* Pantallas */
+        .seccion { display: none; animation: fadeIn 0.8s; }
+        #pantalla-inicio { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Estilo Gato Principal */
+        .gato-trigger {
+            width: 180px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+        .gato-trigger:hover { transform: scale(1.1) rotate(5deg); }
+
+        /* Input Contraseña */
+        input {
+            padding: 12px;
+            border: 2px solid var(--azul);
+            border-radius: 20px;
+            width: 70%;
+            max-width: 250px;
+            outline: none;
+            margin: 10px 0;
+        }
+
+        button {
+            background: var(--rosa);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Las Cajas */
+        .contenedor-cajas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .caja-misteriosa {
+            background: white;
+            border: 4px solid var(--celeste);
+            border-radius: 20px;
+            padding: 15px;
+            width: 220px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .sticker-decor { width: 50px; position: absolute; top: -20px; right: -10px; }
+
+        /* Álbum */
+        .album-grid { display: grid; grid-template-columns: 1fr; gap: 15px; padding: 10px; }
+        .album-grid img { width: 100%; border-radius: 10px; border: 5px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        /* Carta */
+        .hoja-cuaderno {
+            background: var(--amarillo);
+            border-left: 15px solid var(--azul);
+            padding: 25px;
+            text-align: left;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            min-height: 400px;
+            position: relative;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sticker-carta { width: 80px; float: right; margin: 10px; }
+
+        /* Globos */
+        .globo {
+            position: fixed;
+            bottom: -50px;
+            padding: 15px;
+            background: var(--rosa);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            animation: flotar 4s linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes flotar {
+            to { transform: translateY(-120vh) translateX(20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="seccion">
+        <h1 class="titulo-lettering">Para ti, Dennis</h1>
+        <img src="https://i.imgur.com/Cqm8eLd.jpg" class="gato-trigger" onclick="irAPassword()">
+        <p style="color: #888;">(Toca al gatito para entrar)</p>
+    </div>
+
+    <div id="pantalla-password" class="seccion">
+        <h2 class="titulo-lettering">Acceso Privado</h2>
+        <p>¿Cuál es la palabra secreta?</p>
+        <input type="text" id="clave" placeholder="Pista: gatito">
+        <br>
+        <button onclick="verificar()">Abrir Corazón</button>
+    </div>
+
+    <div id="pantalla-cajas" class="seccion">
+        <h2 class="titulo-lettering">Elige una caja</h2>
+        <div class="contenedor-cajas">
+            <div class="caja-misteriosa" onclick="verAlbum()">
+                <img src="https://i.imgur.com/RGYUuR3.jpg" class="sticker-decor">
+                <h3>📦 Caja 1</h3>
+                <p>Nuestro Álbum</p>
+            </div>
+            <div class="caja-misteriosa" onclick="verCarta()">
+                <img src="https://i.imgur.com/C52ys8R.jpg" class="sticker-decor">
+                <h3>📦 Caja 2</h3>
+                <p>Una Carta</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="seccion-album" class="seccion">
+        <h2 class="titulo-lettering">Momentos</h2>
+        <div class="album-grid">
+            <img src="https://i.imgur.com/Ee4TtJh.png">
+            <img src="https://i.imgur.com/CqwAqjb.png">
+            <img src="https://i.imgur.com/a2gGOPK.png">
+            <img src="https://i.imgur.com/baADoaL.png">
+            <img src="https://i.imgur.com/KgWDWzA.png">
+            <img src="https://i.imgur.com/yCAWjbW.png">
+        </div>
+        <button onclick="volver()">Volver</button>
+    </div>
+
+    <div id="seccion-carta" class="seccion">
+        <div class="hoja-cuaderno">
+            <img src="https://i.imgur.com/5A5qkGS.jpg" class="sticker-carta">
+            <p>Dennis,</p>
+            <p>Escribo esto porque eres la persona que me brinda seguridad en cada paso. Nuestra confianza es el motor de todo lo bonito que tenemos.</p>
+            <p>Gracias por ser mi complemento, por entenderme y por estar siempre. Eres mi lugar favorito en el mundo.</p> 
+            <p>A veces la vida nos regala personas que no hacen ruido, pero dejan huella. Tú eres así.</p>
+            <p>Tu forma de estar, de escuchar, de ser tú… hace que todo se sienta un poquito más ligero.</p>
+            <p>Gracias por tu amistad, por los momentos simples que se vuelven especiales solo porque estás ahí.</p>
+            <p>Que nunca se te olvide lo valiosa que eres y la luz tranquila que llevas contigo.</p> 
+            <img src="https://i.imgur.com/6eyB4gE.jpg" class="sticker-carta" style="float:left">
+            <p style="text-align: right; margin-top: 50px;">Con cariño,<br>Miles.</p>
+            <div style="text-align: center; font-size: 50px; cursor: pointer;" onclick="lanzarGlobos()">❤️</div>
+        </div>
+        <br>
+        <button onclick="volver()">Volver</button>
+    </div>
+
+    <script>
+        function irAPassword() {
+            document.getElementById('pantalla-inicio').style.display = 'none';
+            document.getElementById('pantalla-password').style.display = 'block';
+        }
+
+        function verificar() {
+            // AQUÍ PUEDES CAMBIAR LA CONTRASEÑA
+            const pass = document.getElementById('clave').value.toLowerCase();
+            if(pass === "gatito") {
+                document.getElementById('pantalla-password').style.display = 'none';
+                document.getElementById('pantalla-cajas').style.display = 'block';
+            } else {
+                alert("¡Clave incorrecta! Inténtalo de nuevo 🌸");
+            }
+        }
+
+        function verAlbum() {
+            document.getElementById('pantalla-cajas').style.display = 'none';
+            document.getElementById('seccion-album').style.display = 'block';
+        }
+
+        function verCarta() {
+            document.getElementById('pantalla-cajas').style.display = 'none';
+            document.getElementById('seccion-carta').style.display = 'block';
+        }
+
+        function volver() {
+            document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
+            document.getElementById('pantalla-cajas').style.display = 'block';
+        }
+
+        function lanzarGlobos() {
+            const textos = ["Con", "Cariño", "De", "Miles"];
+            textos.forEach((t, i) => {
+                setTimeout(() => {
+                    const g = document.createElement('div');
+                    g.className = 'globo';
+                    g.innerText = t;
+                    g.style.left = (Math.random() * 70 + 10) + "%";
+                    document.body.appendChild(g);
+                }, i * 600);
+            });
+        }
+    </script>
+</body>
+</html>
